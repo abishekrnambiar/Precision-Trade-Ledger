@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Precision Trade Ledger Export Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="fx fx-a"></div>
+  <div class="fx fx-b"></div>
+
+  <div class="page-shell">
+    <header class="topbar card">
+      <div class="brand">
+        <p class="eyebrow">Precision Trade Ledger / Export</p>
+        <h1>Export Center</h1>
+        <p class="subtext">Filter trades and export as CSV or PDF.</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-outline" href="index.html">Back To Calendar</a>
+      </div>
+    </header>
+
+    <main class="layout export-layout">
+      <section class="card summary-card">
+        <h2>Filtered Summary</h2>
+        <div id="exportSummary" class="summary-grid"></div>
+      </section>
+
+      <section class="card months-card">
+        <h2>Date Range Filter</h2>
+        <form id="filterForm" class="export-filter-form">
+          <label>Start Date
+            <input type="text" id="startDate" class="js-date-field" placeholder="YYYY-MM-DD" readonly />
+          </label>
+
+          <label>To Date
+            <input type="text" id="endDate" class="js-date-field" placeholder="YYYY-MM-DD" readonly />
+          </label>
+
+          <label>Export Format
+            <div id="exportTypePicker" class="year-picker">
+              <button id="exportTypeBtn" class="btn btn-outline year-view-btn format-view-btn" type="button" aria-label="Select export format" aria-haspopup="listbox" aria-expanded="false">
+                <span id="exportTypeValue">CSV</span>
+                <span class="caret">v</span>
+              </button>
+              <div id="exportTypeMenu" class="year-menu format-menu hidden" role="listbox" aria-label="Select export format">
+                <button type="button" class="year-option active" data-format="csv" role="option" aria-selected="true">CSV</button>
+                <button type="button" class="year-option" data-format="pdf" role="option" aria-selected="false">PDF</button>
+              </div>
+              <input type="hidden" id="exportType" value="csv" />
+            </div>
+          </label>
+
+          <div class="form-actions">
+            <button type="button" id="runExportBtn" class="btn">Export Data</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card admin-card">
+        <h2>Filtered Trades</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Symbol</th>
+                <th>Direction</th>
+                <th>P/L</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody id="exportTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="datePickerModal" class="popup-overlay hidden">
+    <div class="popup-card date-picker-card">
+      <div class="popup-head">
+        <h3>Select Date</h3>
+        <button id="datePickerCloseBtn" class="btn btn-outline icon-close" type="button" aria-label="Close">×</button>
+      </div>
+      <div class="date-picker-nav">
+        <button id="datePickerPrevBtn" class="btn btn-outline nav-arrow" type="button" aria-label="Previous Month">‹</button>
+        <div class="date-picker-selects">
+          <select id="datePickerMonthSelect" aria-label="Select Month"></select>
+          <select id="datePickerYearSelect" aria-label="Select Year"></select>
+        </div>
+        <button id="datePickerNextBtn" class="btn btn-outline nav-arrow" type="button" aria-label="Next Month">›</button>
+      </div>
+      <div id="datePickerGrid" class="date-picker-grid"></div>
+    </div>
+  </div>
+
+  <script src="date-picker.js"></script>
+  <script src="export.js"></script>
+</body>
+</html>
